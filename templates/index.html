@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Translation Tool</title>
+  <style>
+    body { font-family: Arial; background: #f0f4f8; display: flex; justify-content: center; padding: 40px; }
+    .box { background: white; padding: 30px; border-radius: 16px; width: 600px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    h2 { margin-bottom: 5px; }
+    p { color: #888; font-size: 13px; margin-bottom: 20px; }
+    textarea { width: 100%; height: 120px; padding: 10px; font-size: 15px; border-radius: 8px; border: 1px solid #ccc; }
+    select { width: 100%; padding: 10px; margin: 12px 0; font-size: 15px; border-radius: 8px; border: 1px solid #ccc; }
+    button { width: 100%; padding: 12px; background: #6366f1; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #4f46e5; }
+    #result { margin-top: 20px; padding: 15px; background: #f0f4ff; border-radius: 8px; font-size: 16px; min-height: 50px; color: #1a1a2e; }
+    #status { text-align: center; margin-top: 10px; font-size: 13px; color: #888; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h2>Language Translation Tool</h2>
+  <p>CodeAlpha AI Internship — Task 1</p>
+
+  <textarea id="inputText" placeholder="Type something in English..."></textarea>
+
+  <select id="targetLang">
+    <option value="hi">Hindi</option>
+    <option value="te">Telugu</option>
+    <option value="fr">French</option>
+    <option value="es">Spanish</option>
+    <option value="de">German</option>
+    <option value="ja">Japanese</option>
+    <option value="ar">Arabic</option>
+    <option value="zh">Chinese</option>
+    <option value="ko">Korean</option>
+    <option value="ru">Russian</option>
+  </select>
+
+  <button onclick="translateText()">Translate</button>
+
+  <div id="result">Translation will appear here...</div>
+  <div id="status"></div>
+</div>
+
+<script>
+  async function translateText() {
+    const text = document.getElementById("inputText").value.trim();
+    const target = document.getElementById("targetLang").value;
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    if (!text) { status.textContent = "Please type something first!"; return; }
+
+    status.textContent = "Translating...";
+    result.textContent = "";
+
+    const response = await fetch("/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text, target: target })
+    });
+
+    const data = await response.json();
+    result.textContent = data.translated;
+    status.textContent = "Done!";
+  }
+</script>
+</body>
+</html>
